@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+
 interface CategorySectionProps {
   title: string;
   categories: Array<{
@@ -9,6 +11,7 @@ interface CategorySectionProps {
 }
 
 const CategorySection = ({ title, categories }: CategorySectionProps) => {
+  const navigate = useNavigate();
   return (
     <section className="py-12">
       <div className="container mx-auto px-4">
@@ -22,6 +25,7 @@ const CategorySection = ({ title, categories }: CategorySectionProps) => {
             <div
               key={category.id}
               className="group cursor-pointer"
+              onClick={() => navigate(`/${category.id}`)}
             >
               <div className="relative overflow-hidden rounded-full aspect-square mb-3 border-4 border-border group-hover:border-primary transition-colors duration-300">
                 <img

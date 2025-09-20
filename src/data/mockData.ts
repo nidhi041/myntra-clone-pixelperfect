@@ -4,37 +4,37 @@ export const categories = [
   {
     id: "men",
     name: "Men",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face",
     itemCount: 15000
   },
   {
     id: "women",
     name: "Women",
-    image: "https://images.unsplash.com/photo-1494790108755-2616b612b977?w=400&h=400&fit=crop&crop=face",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face",
     itemCount: 25000
   },
   {
     id: "kids",
     name: "Kids",
-    image: "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=400&h=400&fit=crop&crop=face",
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
     itemCount: 8000
   },
   {
     id: "beauty",
     name: "Beauty",
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=400&fit=crop",
+    image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&h=400&fit=crop",
     itemCount: 12000
   },
   {
     id: "home",
-    name: "Home",
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=400&fit=crop",
+    name: "Home & Living",
+    image: "https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=400&h=400&fit=crop",
     itemCount: 6000
   },
   {
     id: "accessories",
     name: "Accessories",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop",
+    image: "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=400&h=400&fit=crop",
     itemCount: 10000
   }
 ];

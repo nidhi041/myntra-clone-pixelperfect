@@ -159,7 +159,7 @@
   .nav-link {
     @apply text-foreground hover:text-primary font-medium;
     @apply transition-colors duration-200;
-    @apply relative;
+    @apply relative cursor-pointer;
   }
 
   .nav-link::after {
@@ -169,6 +169,17 @@
 
   .nav-link:hover::after {
     @apply w-full;
+  }
+
+  /* Men Sidebar Styles */
+  .men-sidebar {
+    @apply bg-white border border-gray-200 shadow-lg rounded-md;
+    @apply min-w-64 py-2;
+  }
+
+  .men-sidebar-item {
+    @apply block w-full text-left px-4 py-3 hover:bg-gray-50;
+    @apply transition-colors text-sm font-medium text-gray-700 hover:text-primary;
   }
 
   /* Price Display */
@@ -182,5 +193,77 @@
 
   .price-discount {
     @apply text-primary font-medium text-sm;
+  }
+
+  /* Authentication Modal Animations */
+  .animate-in {
+    animation: animateIn 0.2s ease-out;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .zoom-in {
+    animation: zoomIn 0.2s ease-out;
+  }
+
+  @keyframes animateIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes zoomIn {
+    from {
+      transform: scale(0.95);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .slide-in-from-right {
+    animation: slideInFromRight 0.3s ease-out;
+  }
+
+  @keyframes slideInFromRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  /* Form Input Focus States */
+  .auth-input {
+    @apply border-gray-300 focus:border-[#ff3f6c] focus:ring-[#ff3f6c] focus:ring-1;
+    @apply transition-all duration-200;
+  }
+
+  .auth-input:focus {
+    box-shadow: 0 0 0 1px #ff3f6c;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply animate-spin rounded-full border-2 border-transparent;
+    border-top-color: currentColor;
+    border-right-color: currentColor;
   }
 }

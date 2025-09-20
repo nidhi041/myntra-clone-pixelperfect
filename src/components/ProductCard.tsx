@@ -1,6 +1,9 @@
-import { Heart, Star } from "lucide-react";
+import { Heart, Star, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useCart } from "@/contexts/CartContext";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface ProductCardProps {
   product: {
@@ -19,6 +22,7 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   const {
+    id,
     name,
     brand,
     price,
@@ -29,9 +33,28 @@ const ProductCard = ({ product }: ProductCardProps) => {
     image,
     isWishlisted = false
   } = product;
+  
+  const { addItem } = useCart();
+  const navigate = useNavigate();
+  const [isWishlistActive, setIsWishlistActive] = useState(isWishlisted);
+
+  const handleAddToBag = (e: React.MouseEvent) => {
+    e.preventDefault();
+    addItem({
+      id,
+      name,
+      brand,
+      price,
+      originalPrice,
+      image
+    });
+  };
 
   return (
-    <div className="product-card bg-card rounded-lg overflow-hidden border border-border group">
+    <div 
+      className="product-card bg-card rounded-lg overflow-hidden border border-border group cursor-pointer"
+      onClick={() => navigate(`/product/${id}`)}
+    >
       {/* Image Container */}
       <div className="relative overflow-hidden aspect-[3/4]">
         <img
@@ -40,18 +63,32 @@ const ProductCard = ({ product }: ProductCardProps) => {
           className="product-card-image w-full h-full object-cover"
         />
         
-        {/* Wishlist Button */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="absolute top-2 right-2 bg-white/80 hover:bg-white shadow-sm"
-        >
-          <Heart
-            className={`h-4 w-4 ${
-              isWishlisted ? "fill-primary text-primary" : "text-muted-foreground"
-            }`}
-          />
-        </Button>
+        {/* Action Buttons */}
+        <div className="absolute top-2 right-2 flex gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="bg-white/80 hover:bg-white shadow-sm"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsWishlistActive(!isWishlistActive);
+            }}
+          >
+            <Heart
+              className={`h-4 w-4 ${
+                isWishlistActive ? "fill-primary text-primary" : "text-muted-foreground"
+              }`}
+            />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="bg-white/80 hover:bg-white shadow-sm"
+            onClick={handleAddToBag}
+          >
+            <ShoppingBag className="h-4 w-4 text-muted-foreground" />
+          </Button>
+        </div>
 
         {/* Discount Badge */}
         {discount && (
@@ -63,7 +100,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         {/* Quick Actions on Hover */}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <div className="p-4">
-            <Button className="w-full btn-myntra">
+            <Button className="w-full btn-myntra" onClick={handleAddToBag}>
               Add to Bag
             </Button>
           </div>

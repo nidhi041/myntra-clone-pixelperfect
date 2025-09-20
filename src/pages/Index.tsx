@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import CategorySection from "@/components/CategorySection";
+import RisingStarsCarousel from "@/components/RisingStarsCarousel";
 import ProductGrid from "@/components/ProductGrid";
 import { categories, featuredProducts, trendingProducts, newArrivals } from "@/data/mockData";
 
@@ -16,6 +17,8 @@ const Index = () => {
           title="Shop by Category"
           categories={categories}
         />
+        
+        <RisingStarsCarousel />
         
         <ProductGrid
           title="Featured Products"
